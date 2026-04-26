@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Wikipedia Content Filter",
+  "version": "1.0.0",
+  "description": "Blocks or masks English Wikipedia content based on local keyword rules.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://en.wikipedia.org/wiki/*"],
+      "js": ["shared/rules.js", "shared/storage.js", "content/guard.js"],
+      "css": ["content/guard.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "options_page": "options/options.html"
+}

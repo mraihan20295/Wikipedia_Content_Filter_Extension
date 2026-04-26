@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wikipedia Content Filter</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div>
+          <h1>Wikipedia Content Filter</h1>
+          <p>Manage local keyword rules for English Wikipedia.</p>
+        </div>
+        <div class="actions">
+          <div id="lockStatus" class="lock-status">Locked</div>
+          <button id="lockToggle" class="icon-button" type="button" aria-label="Unlock settings" title="Unlock settings">LOCK</button>
+          <button id="changePassword" type="button">Change password</button>
+          <button id="removePassword" type="button">Remove password</button>
+          <button id="exportRules" type="button">Export JSON</button>
+          <label class="import-button">
+            Import JSON
+            <input id="importRules" type="file" accept="application/json,.json">
+          </label>
+        </div>
+      </header>
+
+      <section class="editor" aria-labelledby="editorTitle">
+        <h2 id="editorTitle">Rule</h2>
+        <form id="ruleForm" class="rule-form">
+          <input id="ruleId" type="hidden">
+          <label>
+            Primary term
+            <input id="primary" type="text" required placeholder="Required">
+          </label>
+          <label>
+            Secondary term
+            <input id="secondary" type="text" placeholder="Optional">
+          </label>
+          <fieldset>
+            <legend>Surfaces</legend>
+            <label><input id="surfaceTitle" type="checkbox" value="title"> Title</label>
+            <label><input id="surfaceInfobox" type="checkbox" value="infobox"> Infobox</label>
+            <label><input id="surfaceCaptions" type="checkbox" value="captions"> Image captions</label>
+          </fieldset>
+          <div class="toggles">
+            <label><input id="enabled" type="checkbox" checked> Enabled</label>
+            <label><input id="autoPluralize" type="checkbox" checked> Auto-pluralize</label>
+          </div>
+          <div class="form-actions">
+            <button id="saveRule" type="submit">Save rule</button>
+            <button id="resetForm" type="button">New rule</button>
+          </div>
+        </form>
+        <div class="bulk-add">
+          <h3>Bulk add</h3>
+          <label>
+            Keywords
+            <textarea id="bulkKeywords" rows="7" placeholder="games&#10;puzzle, strategy&#10;tournament, chess"></textarea>
+          </label>
+          <div class="form-actions">
+            <button id="bulkAddRules" type="button">Add keywords</button>
+            <button id="clearBulk" type="button">Clear</button>
+          </div>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section class="rules" aria-labelledby="rulesTitle">
+        <div class="rules-header">
+          <h2 id="rulesTitle">Rules</h2>
+          <input id="filterRules" type="search" placeholder="Filter rules">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Enabled</th>
+                <th>Primary</th>
+                <th>Secondary</th>
+                <th>Surfaces</th>
+                <th>Plural</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rulesBody"></tbody>
+          </table>
+        </div>
+        <p id="emptyState" class="empty">No rules configured.</p>
+      </section>
+    </main>
+
+    <dialog id="unlockDialog" class="unlock-dialog">
+      <form id="unlockForm" method="dialog">
+        <h2 id="unlockTitle">Unlock settings</h2>
+        <p id="unlockHelp">Enter the options password to make changes.</p>
+        <label id="passwordRow">
+          <span id="passwordLabel">Password</span>
+          <input id="unlockPassword" type="password" autocomplete="current-password">
+        </label>
+        <label id="confirmPasswordRow">
+          Confirm password
+          <input id="confirmPassword" type="password" autocomplete="new-password">
+        </label>
+        <p id="unlockError" class="dialog-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="cancelUnlock" type="button">Cancel</button>
+          <button id="submitUnlock" type="submit">Unlock</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="../shared/rules.js"></script>
+    <script src="../shared/storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

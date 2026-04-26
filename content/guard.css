@@ -1,0 +1,124 @@
+.wiki-filter-hidden-root {
+  overflow: hidden !important;
+}
+
+.wiki-filter-hidden-root body {
+  opacity: 0 !important;
+}
+
+.wiki-filter-loading,
+.wiki-filter-block {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: Arial, Helvetica, sans-serif;
+  visibility: visible !important;
+}
+
+.wiki-filter-panel {
+  width: min(480px, calc(100vw - 32px));
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 8px;
+  background: #111827;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+  padding: 24px;
+}
+
+.wiki-filter-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.wiki-filter-text {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.wiki-filter-details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 14px;
+  margin: 16px 0 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.28);
+  padding-top: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.wiki-filter-details dt {
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.wiki-filter-details dd {
+  margin: 0;
+  color: #e5e7eb;
+  overflow-wrap: anywhere;
+}
+
+.wiki-filter-spinner {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 16px;
+  border: 3px solid rgba(148, 163, 184, 0.35);
+  border-top-color: #60a5fa;
+  border-radius: 50%;
+  animation: wiki-filter-spin 800ms linear infinite;
+}
+
+@keyframes wiki-filter-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wiki-filter-image-wrap {
+  position: relative !important;
+  display: inline-block;
+}
+
+.wiki-filter-image-wrap img.wiki-filter-blurred {
+  filter: blur(18px) brightness(0.58) !important;
+}
+
+.wiki-filter-image-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  background: rgba(15, 23, 42, 0.58);
+  color: #f8fafc;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  pointer-events: auto;
+  cursor: default;
+  user-select: none;
+}
+
+.wiki-filter-image-mask span {
+  border: 1px solid rgba(248, 250, 252, 0.42);
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.86);
+  color: #f8fafc;
+  font: 600 13px/1 Arial, Helvetica, sans-serif;
+  padding: 9px 12px;
+}
+
+.wiki-filter-hidden-open-control,
+.wiki-filter-hidden-media-nav {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
